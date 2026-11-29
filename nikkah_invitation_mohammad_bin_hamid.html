@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Nikkah Invitation | Mohammad Bin Hamid</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for procedural celebratory chimes without external audio files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Amiri (Arabic calligraphy), Cinzel, Cormorant Garamond, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Fonts & Root Variables */
+        :root {
+            --emerald-deep: #062118;
+            --emerald-rich: #0b3326;
+            --emerald-panel: #0e3d2e;
+            --ivory-cream: #fcf9f2;
+            --ivory-warm: #f5efe2;
+            --gold-champagne: #dfbe6f;
+            --gold-bright: #f4d88c;
+            --gold-antique: #9c7a32;
+            --gold-shadow: #4a3710;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        html {
+            height: 100%;
+            height: -webkit-fill-available;
+            background-color: var(--emerald-deep);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--emerald-deep);
+            font-family: 'Montserrat', sans-serif;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .font-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* 3D Perspective Stage */
+        .stage {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+            background: radial-gradient(circle at 50% 45%, #114736 0%, #062118 70%, #020e0a 100%);
+        }
+
+        /* Ambient Golden Light Burst behind doors */
+        .light-burst {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 243, 209, 0.95) 0%, rgba(223, 190, 111, 0.45) 35%, rgba(6, 33, 24, 0) 75%);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .stage.is-open .light-burst {
+            opacity: 1;
+            transform: scale(1.25);
+        }
+
+        /* Sunburst Light Rays */
+        .light-rays {
+            position: absolute;
+            width: 200vmax;
+            height: 200vmax;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(0deg);
+            background: repeating-conic-gradient(
+                from 0deg,
+                rgba(244, 216, 140, 0.14) 0deg 8deg,
+                transparent 8deg 22deg
+            );
+            opacity: 0;
+            transition: opacity 1.6s ease;
+            animation: slowRotate 60s linear infinite;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .stage.is-open .light-rays {
+            opacity: 1;
+        }
+
+        @keyframes slowRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Architectural Stone/Marble Arch Frame */
+        .arch-frame {
+            position: relative;
+            width: 100%;
+            max-width: 580px;
+            height: 100%;
+            max-height: 920px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .arch-frame {
+                height: 92vh;
+                border-radius: 280px 280px 18px 18px;
+                border: 3px solid rgba(223, 190, 111, 0.45);
+            }
+        }
+
+        /* Invitation Card Container (Revealed Inside) */
+        .invitation-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(0.65rem, 2.5vw, 1.25rem);
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.94);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+                        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+            will-change: transform, opacity;
+        }
+
+        .stage.is-open .invitation-wrapper {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Luxurious Ivory & Gold Card */
+        .invitation-card {
+            position: relative;
+            width: 100%;
+            max-width: 490px;
+            max-height: calc(100vh - 1.5rem);
+            max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 1.5rem);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+            background: linear-gradient(165deg, #fffdf9 0%, #f8f2e4 55%, #f1e6cf 100%);
+            border-radius: clamp(135px, 34vw, 200px) clamp(135px, 34vw, 200px) 16px 16px;
+            padding: clamp(1.85rem, 4.5vh, 2.75rem) clamp(1.1rem, 4vw, 1.75rem) clamp(1.25rem, 3vh, 1.85rem) clamp(1.1rem, 4vw, 1.75rem);
+            box-shadow:
+                0 20px 50px rgba(3, 18, 13, 0.65),
+                inset 0 0 0 1px rgba(156, 122, 50, 0.35),
+                inset 0 0 35px rgba(223, 190, 111, 0.22);
+            color: #162e25;
+            text-align: center;
+            transition: transform 0.25s ease-out;
+            scrollbar-width: none; /* Firefox */
+        }
+
+        .invitation-card::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .invitation-card {
+                max-height: 94%;
+                padding: 3.15rem 2.25rem 2.15rem 2.25rem;
+            }
+        }
+
+        /* Delicate inner filigree border inside card */
+        .card-inner-border {
+            position: absolute;
+            inset: 9px;
+            border-radius: clamp(128px, 32vw, 192px) clamp(128px, 32vw, 192px) 10px 10px;
+            border: 1px solid rgba(156, 122, 50, 0.4);
+            pointer-events: none;
+        }
+
+        .card-inner-border::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: clamp(124px, 31vw, 188px) clamp(124px, 31vw, 188px) 8px 8px;
+            border: 1px dashed rgba(156, 122, 50, 0.25);
+        }
+
+        /* Fluid Mobile-First Typography */
+        .fluid-bismillah {
+            font-size: clamp(1.35rem, 5.5vw, 1.875rem);
+            line-height: 1.3;
+        }
+
+        .fluid-groom {
+            font-size: clamp(1.35rem, 5.8vw, 1.875rem);
+            line-height: 1.2;
+        }
+
+        .fluid-parents {
+            font-size: clamp(0.84rem, 3.6vw, 1rem);
+            line-height: 1.35;
+        }
+
+        .fluid-subtext {
+            font-size: clamp(0.92rem, 3.8vw, 1.125rem);
+            line-height: 1.3;
+        }
+
+        /* Gold Foil Text Effect */
+        .gold-foil-text {
+            background: linear-gradient(135deg, #8c6923 0%, #c9a34e 35%, #9c7629 65%, #d6b361 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 1px 1px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Staggered Reveal Animations for Card Text */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stage.is-open .reveal-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stage.is-open .delay-1 { transition-delay: 0.45s; }
+        .stage.is-open .delay-2 { transition-delay: 0.65s; }
+        .stage.is-open .delay-3 { transition-delay: 0.85s; }
+        .stage.is-open .delay-4 { transition-delay: 1.05s; }
+        .stage.is-open .delay-5 { transition-delay: 1.25s; }
+        .stage.is-open .delay-6 { transition-delay: 1.45s; }
+
+        /* 3D Gate Wrapper (Simplified cross-browser 3D without preserve-3d hit-test bugs) */
+        .gate-wrapper {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            display: flex;
+            -webkit-perspective: 1400px;
+            perspective: 1400px;
+            -webkit-perspective-origin: 50% 50%;
+            perspective-origin: 50% 50%;
+            pointer-events: none;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+
+        .gate-wrapper.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Individual Gate Doors */
+        .gate-door {
+            position: relative;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(180deg, #07261c 0%, #0b3829 50%, #051c14 100%);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: rotateY(0deg);
+            will-change: transform;
+            transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .gate-left {
+            transform-origin: left center;
+            border-right: 1.5px solid #c5a049;
+        }
+
+        .gate-right {
+            transform-origin: right center;
+            border-left: 1.5px solid #9c7a32;
+        }
+
+        /* Open State 3D Swing */
+        .stage.is-open .gate-left {
+            transform: rotateY(-105deg);
+        }
+
+        .stage.is-open .gate-right {
+            transform: rotateY(105deg);
+        }
+
+        /* Dedicated Top-Level Transparent Hit-Zone Overlay */
+        .gate-tap-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: transparent;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gate-tap-overlay.is-disabled {
+            pointer-events: none;
+            display: none;
+        }
+
+        /* Seam Golden Glow Before Opening */
+        .center-seam-glow {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, transparent 5%, rgba(244, 216, 140, 0.75) 50%, transparent 95%);
+            box-shadow: 0 0 18px 2px rgba(223, 190, 111, 0.6);
+            z-index: 35;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .stage.is-open .center-seam-glow {
+            opacity: 0;
+        }
+
+        /* Central Embossed Brass Medallion / Crest */
+        .gate-medallion-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            z-index: 40;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stage.is-open .gate-medallion-wrapper {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.6);
+        }
+
+        .medallion-disc {
+            width: 128px;
+            height: 128px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #f5dc93 0%, #c9a249 45%, #7a5b1d 90%, #4d370d 100%);
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.75),
+                0 0 0 3px rgba(244, 216, 140, 0.45),
+                0 0 35px rgba(223, 190, 111, 0.4),
+                inset 0 2px 6px rgba(255, 255, 255, 0.75),
+                inset 0 -4px 8px rgba(46, 32, 6, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: medallionPulse 3.2s ease-in-out infinite;
+        }
+
+        @media (min-width: 640px) {
+            .medallion-disc {
+                width: 146px;
+                height: 146px;
+            }
+        }
+
+        @keyframes medallionPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow:
+                    0 12px 30px rgba(0, 0, 0, 0.75),
+                    0 0 0 3px rgba(244, 216, 140, 0.45),
+                    0 0 28px rgba(223, 190, 111, 0.35),
+                    inset 0 2px 6px rgba(255, 255, 255, 0.75);
+            }
+            50% {
+                transform: scale(1.045);
+                box-shadow:
+                    0 16px 38px rgba(0, 0, 0, 0.8),
+                    0 0 0 5px rgba(244, 216, 140, 0.65),
+                    0 0 48px rgba(244, 216, 140, 0.7),
+                    inset 0 2px 8px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        /* Pulse Ring around Medallion */
+        .pulse-ring {
+            position: absolute;
+            inset: -12px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(244, 216, 140, 0.6);
+            animation: ringExpand 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        @keyframes ringExpand {
+            0% {
+                transform: scale(0.92);
+                opacity: 0.85;
+            }
+            100% {
+                transform: scale(1.38);
+                opacity: 0;
+            }
+        }
+
+        /* Top Lantern Warm Glow */
+        .lantern-glow {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 220px;
+            background: radial-gradient(ellipse at top, rgba(244, 216, 140, 0.32) 0%, transparent 72%);
+            pointer-events: none;
+            z-index: 36;
+            animation: lanternFlicker 4.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes lanternFlicker {
+            0% { opacity: 0.75; transform: translateX(-50%) scale(0.98); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+        }
+
+        /* Particle Canvas */
+        #shimmer-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        /* Luxury Interactive Buttons (Minimum 44x44px Touch Targets) */
+        .touch-target {
+            min-width: 44px;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #0b3829 0%, #124d39 100%);
+            color: #f4d88c;
+            border: 1px solid rgba(223, 190, 111, 0.6);
+            box-shadow: 0 4px 15px rgba(6, 33, 24, 0.22);
+            transition: all 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #104936 0%, #186148 100%);
+            border-color: #f4d88c;
+            transform: translateY(-1.5px);
+            box-shadow: 0 7px 20px rgba(6, 33, 24, 0.32);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0px);
+        }
+
+        .btn-outline-gold {
+            background: rgba(255, 253, 249, 0.7);
+            color: #0b3829;
+            border: 1px solid rgba(156, 122, 50, 0.55);
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(223, 190, 111, 0.18);
+            border-color: #8c6923;
+            transform: translateY(-1.5px);
+        }
+
+        /* Toast Notification */
+        .toast-banner {
+            position: fixed;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: rgba(6, 33, 24, 0.96);
+            color: #f4d88c;
+            border: 1px solid rgba(223, 190, 111, 0.55);
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+            text-align: center;
+            max-width: 90vw;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main 3D Stage -->
+    <main id="stage" class="stage">
+
+        <!-- Top-Level Transparent Tap Overlay (z-index: 999) for 100% Reliable Cross-Browser Hit-Testing -->
+        <div id="gate-tap-overlay" class="gate-tap-overlay" role="button" tabindex="0" aria-label="Tap anywhere to open Nikkah invitation"></div>
+
+        <!-- Golden Ambient Particles Canvas -->
+        <canvas id="shimmer-canvas"></canvas>
+
+        <!-- Top Floating Controls (z-index: 1000 so Audio & Close Gate always remain clickable) -->
+        <div style="top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); z-index: 1000;"
+             class="fixed flex items-center gap-2">
+            <!-- Close / Replay Gate Button (Visible when gate is open) -->
+            <button id="close-gate-btn"
+                type="button"
+                aria-label="Close Gate"
+                class="touch-target hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#062118]/90 backdrop-blur-md border border-[#dfbe6f]/50 text-[#f4d88c] text-xs tracking-wider uppercase shadow-lg hover:bg-[#0b3829] active:scale-95 transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
+                </svg>
+                <span>Close Gate</span>
+            </button>
+
+            <!-- Mute / Unmute Audio Button -->
+            <button id="audio-toggle-btn"
+                type="button"
+                aria-label="Toggle Sound"
+                title="Toggle Ambient Chimes"
+                class="touch-target flex items-center justify-center p-2.5 rounded-full bg-[#062118]/90 backdrop-blur-md border border-[#dfbe6f]/50 text-[#f4d88c] shadow-lg hover:bg-[#0b3829] active:scale-95 transition-all cursor-pointer">
+                <!-- Sound On Icon -->
+                <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <!-- Sound Muted Icon -->
+                <svg id="icon-sound-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Architectural Mughal Arch Container -->
+        <div class="arch-frame">
+
+            <!-- Golden Light Burst & Rays Revealed Behind Doors -->
+            <div class="light-burst"></div>
+            <div class="light-rays"></div>
+
+            <!-- ==========================================
+                 INNER INVITATION CARD (REVEALED INSIDE)
+                 ========================================== -->
+            <section class="invitation-wrapper" aria-label="Nikkah Invitation Details">
+                <article id="invitation-card" class="invitation-card">
+                    <!-- Decorative Inner Borders -->
+                    <div class="card-inner-border"></div>
+
+                    <!-- Top Mughal Crown Ornament SVG -->
+                    <div class="reveal-item delay-1 flex justify-center mb-1">
+                        <svg class="w-24 h-8 text-[#9c7a32]" viewBox="0 0 160 50" fill="none">
+                            <path d="M80 6C85 16 95 20 110 20C95 22 87 28 80 40C73 28 65 22 50 20C65 20 75 16 80 6Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
+                            <path d="M15 26H55M105 26H145" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/>
+                            <circle cx="80" cy="22" r="2.5" fill="currentColor"/>
+                            <circle cx="48" cy="26" r="1.5" fill="currentColor"/>
+                            <circle cx="112" cy="26" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <!-- Bismillah Header -->
+                    <header class="reveal-item delay-1 mb-2.5 sm:mb-3">
+                        <p class="font-arabic fluid-bismillah text-[#0b3829] tracking-wide mb-0.5" dir="rtl" lang="ar">
+                            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+                        </p>
+                        <p class="text-[9px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.24em] text-[#8c6923] font-medium">
+                            In the name of Allah, the Most Gracious, the Most Merciful
+                        </p>
+                    </header>
+
+                    <!-- Invitation Title -->
+                    <div class="reveal-item delay-2 my-2 sm:my-3">
+                        <div class="inline-block px-3.5 py-1 rounded-full border border-[#c9a34e]/45 bg-[#dfbe6f]/10 mb-1">
+                            <span class="font-cinzel text-[10px] sm:text-xs font-semibold tracking-[0.26em] text-[#8c6923] uppercase">
+                                Nikkah Invitation
+                            </span>
+                        </div>
+                        <p class="font-cormorant italic text-xs sm:text-sm tracking-widest uppercase text-[#6e5a2b] mt-1">
+                            Together with their families
+                        </p>
+                    </div>
+
+                    <!-- Parents & Couple Details -->
+                    <div class="reveal-item delay-3 space-y-2 sm:space-y-3 px-1">
+                        <div>
+                            <p class="font-cinzel fluid-parents font-semibold text-[#0b3829] tracking-wide">
+                                Mr. &amp; Mrs. Wing Commander Hamid Shahzad
+                            </p>
+                            <p class="font-cormorant italic fluid-subtext text-[#4b5e56] mt-0.5">
+                                request the honour of your presence at the Nikkah ceremony of their beloved son
+                            </p>
+                        </div>
+
+                        <!-- Groom's Name -->
+                        <div class="py-0.5 sm:py-1">
+                            <h1 class="font-cinzel fluid-groom font-bold gold-foil-text tracking-wider">
+                                Mohammad Bin Hamid
+                            </h1>
+                        </div>
+
+                        <!-- Connector -->
+                        <div class="flex items-center justify-center gap-2.5">
+                            <span class="h-[1px] w-8 sm:w-10 bg-gradient-to-r from-transparent to-[#c9a34e]"></span>
+                            <span class="font-cormorant italic fluid-subtext text-[#6e5a2b]">
+                                with
+                            </span>
+                            <span class="h-[1px] w-8 sm:w-10 bg-gradient-to-l from-transparent to-[#c9a34e]"></span>
+                        </div>
+
+                        <!-- Bride's Parents -->
+                        <div class="pt-0.5">
+                            <p class="font-cinzel fluid-parents font-semibold text-[#0b3829] tracking-wide">
+                                Daughter of Mr. &amp; Mrs. Shakeel Ahmed
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Ornamental Divider -->
+                    <div class="reveal-item delay-4 my-3 sm:my-4 flex items-center justify-center gap-2 text-[#9c7a32]">
+                        <span class="h-[1px] w-12 sm:w-14 bg-[#c9a34e]/50"></span>
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                        </svg>
+                        <span class="h-[1px] w-12 sm:w-14 bg-[#c9a34e]/50"></span>
+                    </div>
+
+                    <!-- Date & Venue Details -->
+                    <div class="reveal-item delay-4 bg-[#0b3829]/[0.04] border border-[#c9a34e]/40 rounded-2xl p-3 sm:p-4 mx-1">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-2 items-center divide-y sm:divide-y-0 sm:divide-x divide-[#c9a34e]/35">
+                            <!-- Date Column -->
+                            <div class="pb-2 sm:pb-0 sm:pr-2">
+                                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#8c6923] font-medium mb-0.5">
+                                    Date
+                                </p>
+                                <p class="font-cinzel text-sm sm:text-lg font-bold text-[#0b3829]">
+                                    1st January
+                                </p>
+                                <p class="font-cormorant text-xs sm:text-sm text-[#4b5e56]">
+                                    Friday, 1st January 2027
+                                </p>
+                            </div>
+
+                            <!-- Venue Column -->
+                            <div class="pt-2 sm:pt-0 sm:pl-2">
+                                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-[#8c6923] font-medium mb-0.5">
+                                    Venue
+                                </p>
+                                <p class="font-cinzel text-sm sm:text-lg font-bold text-[#0b3829]">
+                                    Noor Mahal Marquee
+                                </p>
+                                <p class="font-cormorant text-xs sm:text-sm text-[#4b5e56]">
+                                    Ceremony &amp; Celebrations
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Action Button (Directions Only) -->
+                    <div class="reveal-item delay-5 mt-4 sm:mt-5 flex items-center justify-center px-1">
+                        <!-- Location / Directions (Universal Maps URL) -->
+                        <a href="https://maps.google.com/?q=Noor+Mahal+Marquee"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           id="directions-btn"
+                           class="touch-target btn-gold w-full sm:w-auto sm:min-w-[210px] py-2.5 px-6 rounded-xl text-[11px] sm:text-xs font-medium tracking-wider uppercase flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer">
+                            <svg class="w-4 h-4 shrink-0 text-[#f4d88c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Directions</span>
+                        </a>
+                    </div>
+
+                    <!-- Footer Blessing -->
+                    <footer class="reveal-item delay-6 mt-2.5 sm:mt-3 pt-1">
+                        <p class="font-cormorant italic text-xs sm:text-sm text-[#5c6d66]">
+                            Your presence and prayers will make our occasion truly blessed.
+                        </p>
+                    </footer>
+                </article>
+            </section>
+
+            <!-- ==========================================
+                 3D INTERACTIVE DOUBLE GATE OVERLAY
+                 ========================================== -->
+            <div id="gate-wrapper" class="gate-wrapper" aria-hidden="true">
+
+                <!-- Warm Top Lantern Ambient Glow -->
+                <div class="lantern-glow"></div>
+
+                <!-- Hanging Brass Lantern SVG at Top Center -->
+                <div id="top-lantern" class="absolute top-0 left-1/2 -translate-x-1/2 z-40 pointer-events-none transition-opacity duration-700">
+                    <svg class="w-14 h-24 text-[#dfbe6f] drop-shadow-[0_6px_14px_rgba(244,216,140,0.6)]" viewBox="0 0 60 110" fill="none">
+                        <line x1="30" y1="0" x2="30" y2="28" stroke="#c9a34e" stroke-width="1.5"/>
+                        <path d="M22 28H38L42 36H18L22 28Z" fill="#9c7a32" stroke="#f4d88c" stroke-width="1"/>
+                        <path d="M18 36L14 62L30 78L46 62L42 36H18Z" fill="url(#lanternGlass)" stroke="#f4d88c" stroke-width="1.2"/>
+                        <path d="M30 78L27 86H33L30 78Z" fill="#c9a34e"/>
+                        <circle cx="30" cy="54" r="5" fill="#fff8dc" opacity="0.9"/>
+                        <defs>
+                            <radialGradient id="lanternGlass" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fff6cc" stop-opacity="0.95"/>
+                                <stop offset="65%" stop-color="#dfbe6f" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#7a5b1d" stop-opacity="0.8"/>
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <!-- Center Vertical Golden Seam Glow -->
+                <div class="center-seam-glow"></div>
+
+                <!-- LEFT GATE DOOR -->
+                <div id="door-left" class="gate-door gate-left">
+                    <!-- Ornate Islamic Geometric & Mughal Arch Filigree SVG (Left Half) -->
+                    <svg class="w-full h-full" viewBox="0 0 300 900" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="goldStrokeL" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8c6923"/>
+                                <stop offset="45%" stop-color="#f4d88c"/>
+                                <stop offset="75%" stop-color="#b89038"/>
+                                <stop offset="100%" stop-color="#f4d88c"/>
+                            </linearGradient>
+                            <!-- Subtle Mughal Lattice Pattern -->
+                            <pattern id="mughalLatticeL" width="60" height="60" patternUnits="userSpaceOnUse">
+                                <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#dfbe6f" stroke-opacity="0.11" stroke-width="1"/>
+                                <circle cx="30" cy="30" r="8" fill="none" stroke="#dfbe6f" stroke-opacity="0.11" stroke-width="0.8"/>
+                                <circle cx="0" cy="0" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="60" cy="0" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="0" cy="60" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="60" cy="60" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Background Lattice -->
+                        <rect width="300" height="900" fill="url(#mughalLatticeL)"/>
+
+                        <!-- Outer Door Frame Border -->
+                        <rect x="14" y="16" width="276" height="868" fill="none" stroke="url(#goldStrokeL)" stroke-width="2.5"/>
+                        <rect x="24" y="26" width="256" height="848" fill="none" stroke="url(#goldStrokeL)" stroke-width="1" stroke-opacity="0.65"/>
+
+                        <!-- Top Scalloped Mughal Half-Arch -->
+                        <path d="M 300 95 C 235 95, 210 135, 175 160 C 135 190, 75 215, 45 275 L 45 625 C 75 685, 135 710, 175 740 C 210 765, 235 805, 300 805"
+                              fill="none" stroke="url(#goldStrokeL)" stroke-width="2.5"/>
+                        <path d="M 300 112 C 242 112, 220 148, 185 173 C 148 200, 92 225, 62 282 L 62 618 C 92 675, 148 700, 185 727 C 220 752, 242 788, 300 788"
+                              fill="none" stroke="url(#goldStrokeL)" stroke-width="1.1" stroke-dasharray="6 4"/>
+
+                        <!-- Decorative Corner Rosettes -->
+                        <circle cx="52" cy="54" r="14" fill="none" stroke="url(#goldStrokeL)" stroke-width="1.3"/>
+                        <circle cx="52" cy="54" r="5" fill="#dfbe6f" fill-opacity="0.4"/>
+                        <circle cx="52" cy="846" r="14" fill="none" stroke="url(#goldStrokeL)" stroke-width="1.3"/>
+                        <circle cx="52" cy="846" r="5" fill="#dfbe6f" fill-opacity="0.4"/>
+
+                        <!-- Vertical Inner Panel Filigree -->
+                        <line x1="155" y1="220" x2="155" y2="680" stroke="url(#goldStrokeL)" stroke-width="0.9" stroke-opacity="0.45"/>
+                        <path d="M 155 280 Q 115 340 155 400 Q 195 340 155 280 Z" fill="none" stroke="url(#goldStrokeL)" stroke-width="1.2"/>
+                        <path d="M 155 500 Q 115 560 155 620 Q 195 560 155 500 Z" fill="none" stroke="url(#goldStrokeL)" stroke-width="1.2"/>
+
+                        <!-- Brass Door Ring Handle (Left) -->
+                        <circle cx="242" cy="450" r="11" fill="#9c7a32" stroke="#f4d88c" stroke-width="1.5"/>
+                        <circle cx="242" cy="466" r="14" fill="none" stroke="#f4d88c" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- RIGHT GATE DOOR -->
+                <div id="door-right" class="gate-door gate-right">
+                    <!-- Ornate Islamic Geometric & Mughal Arch Filigree SVG (Right Half - Mirrored) -->
+                    <svg class="w-full h-full" viewBox="0 0 300 900" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="goldStrokeR" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#8c6923"/>
+                                <stop offset="45%" stop-color="#f4d88c"/>
+                                <stop offset="75%" stop-color="#b89038"/>
+                                <stop offset="100%" stop-color="#f4d88c"/>
+                            </linearGradient>
+                            <pattern id="mughalLatticeR" width="60" height="60" patternUnits="userSpaceOnUse">
+                                <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#dfbe6f" stroke-opacity="0.11" stroke-width="1"/>
+                                <circle cx="30" cy="30" r="8" fill="none" stroke="#dfbe6f" stroke-opacity="0.11" stroke-width="0.8"/>
+                                <circle cx="0" cy="0" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="60" cy="0" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="0" cy="60" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                                <circle cx="60" cy="60" r="4" fill="#dfbe6f" fill-opacity="0.1"/>
+                            </pattern>
+                        </defs>
+
+                        <!-- Background Lattice -->
+                        <rect width="300" height="900" fill="url(#mughalLatticeR)"/>
+
+                        <!-- Outer Door Frame Border -->
+                        <rect x="10" y="16" width="276" height="868" fill="none" stroke="url(#goldStrokeR)" stroke-width="2.5"/>
+                        <rect x="20" y="26" width="256" height="848" fill="none" stroke="url(#goldStrokeR)" stroke-width="1" stroke-opacity="0.65"/>
+
+                        <!-- Top Scalloped Mughal Half-Arch (Mirrored) -->
+                        <path d="M 0 95 C 65 95, 90 135, 125 160 C 165 190, 225 215, 255 275 L 255 625 C 225 685, 165 710, 125 740 C 90 765, 65 805, 0 805"
+                              fill="none" stroke="url(#goldStrokeR)" stroke-width="2.5"/>
+                        <path d="M 0 112 C 58 112, 80 148, 115 173 C 152 200, 208 225, 238 282 L 238 618 C 208 675, 152 700, 115 727 C 80 752, 58 788, 0 788"
+                              fill="none" stroke="url(#goldStrokeR)" stroke-width="1.1" stroke-dasharray="6 4"/>
+
+                        <!-- Decorative Corner Rosettes -->
+                        <circle cx="248" cy="54" r="14" fill="none" stroke="url(#goldStrokeR)" stroke-width="1.3"/>
+                        <circle cx="248" cy="54" r="5" fill="#dfbe6f" fill-opacity="0.4"/>
+                        <circle cx="248" cy="846" r="14" fill="none" stroke="url(#goldStrokeR)" stroke-width="1.3"/>
+                        <circle cx="248" cy="846" r="5" fill="#dfbe6f" fill-opacity="0.4"/>
+
+                        <!-- Vertical Inner Panel Filigree -->
+                        <line x1="145" y1="220" x2="145" y2="680" stroke="url(#goldStrokeR)" stroke-width="0.9" stroke-opacity="0.45"/>
+                        <path d="M 145 280 Q 105 340 145 400 Q 185 340 145 280 Z" fill="none" stroke="url(#goldStrokeR)" stroke-width="1.2"/>
+                        <path d="M 145 500 Q 105 560 145 620 Q 185 560 145 500 Z" fill="none" stroke="url(#goldStrokeR)" stroke-width="1.2"/>
+
+                        <!-- Brass Door Ring Handle (Right) -->
+                        <circle cx="58" cy="450" r="11" fill="#9c7a32" stroke="#f4d88c" stroke-width="1.5"/>
+                        <circle cx="58" cy="466" r="14" fill="none" stroke="#f4d88c" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- CENTRAL EMBOSSED BRASS MEDALLION / CREST -->
+                <div id="gate-seal" class="gate-medallion-wrapper">
+                    <div class="medallion-disc">
+                        <div class="pulse-ring"></div>
+                        <!-- Inner Engraved Ring & Ornamental Emblem -->
+                        <div class="w-[84%] h-[84%] rounded-full border border-[#3d2b07]/60 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-b from-[#f9e5a6]/30 to-transparent">
+                            <span class="font-arabic text-lg sm:text-xl text-[#2d1f04] leading-none mb-1">نکاح</span>
+                            <svg class="w-4 h-4 text-[#3d2b07]/80 my-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                            </svg>
+                            <span class="text-[8px] uppercase tracking-[0.22em] text-[#3d2b07] font-semibold mt-0.5">
+                                Nikkah
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Prompt Badge -->
+                    <div class="mt-5 px-4 py-1.5 rounded-full bg-[#041711]/90 backdrop-blur-md border border-[#dfbe6f]/60 shadow-[0_6px_20px_rgba(0,0,0,0.65)]">
+                        <p class="text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase text-[#f4d88c] animate-pulse">
+                            Tap to Open Invitation
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Subtle Feedback Toast -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script>
+        /**
+         * Interactive Nikkah Invitation Controller
+         * Uses a dedicated top-level tap overlay (z-index: 999) so CSS 3D transforms
+         * never interfere with hit-testing on iOS Safari, Android Chrome, or desktop.
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const stage = document.getElementById('stage');
+            const gateWrapper = document.getElementById('gate-wrapper');
+            const gateTapOverlay = document.getElementById('gate-tap-overlay');
+            const closeGateBtn = document.getElementById('close-gate-btn');
+            const topLantern = document.getElementById('top-lantern');
+            const audioToggleBtn = document.getElementById('audio-toggle-btn');
+            const iconSoundOn = document.getElementById('icon-sound-on');
+            const iconSoundOff = document.getElementById('icon-sound-off');
+            const invitationCard = document.getElementById('invitation-card');
+            const toastBanner = document.getElementById('toast-banner');
+
+            let isOpen = false;
+            let isTransitioning = false;
+            let hideGateTimer = null;
+            let showCloseBtnTimer = null;
+            let isMuted = false;
+            let synthInitialized = false;
+            let chimeSynth = null;
+            let padSynth = null;
+
+            /**
+             * Show temporary toast notification
+             */
+            let toastTimer = null;
+            function showToast(message) {
+                if (!toastBanner) return;
+                toastBanner.textContent = message;
+                toastBanner.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.remove('show');
+                }, 2600);
+            }
+
+            /**
+             * Non-blocking iOS Safari & Android Chrome Web Audio Unlock
+             */
+            function unlockAudioContextSync() {
+                try {
+                    if (typeof Tone === 'undefined') return;
+                    const rawCtx = Tone.getContext().rawContext;
+                    if (rawCtx && rawCtx.state === 'suspended') {
+                        rawCtx.resume();
+                    }
+                    if (rawCtx && !rawCtx._iosUnlocked) {
+                        const buffer = rawCtx.createBuffer(1, 1, 22050);
+                        const source = rawCtx.createBufferSource();
+                        source.buffer = buffer;
+                        source.connect(rawCtx.destination);
+                        source.start(0);
+                        rawCtx._iosUnlocked = true;
+                    }
+                    Tone.start();
+                } catch (e) {
+                    // Audio restrictions will never block visual animations
+                }
+            }
+
+            /**
+             * Initialize Tone.js procedural harmonic chimes (non-blocking)
+             */
+            async function initAudio() {
+                try {
+                    unlockAudioContextSync();
+                    if (synthInitialized || typeof Tone === 'undefined') return;
+                    await Tone.start();
+                    const reverb = new Tone.Reverb({
+                        decay: 4.5,
+                        wet: 0.55
+                    }).toDestination();
+                    await reverb.ready;
+
+                    chimeSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: {
+                            attack: 0.04,
+                            decay: 1.4,
+                            sustain: 0.1,
+                            release: 2.8
+                        },
+                        volume: -10
+                    }).connect(reverb);
+
+                    padSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: {
+                            attack: 0.8,
+                            decay: 1.5,
+                            sustain: 0.3,
+                            release: 3.5
+                        },
+                        volume: -18
+                    }).connect(reverb);
+
+                    synthInitialized = true;
+                } catch (e) {
+                    // Ignore audio failure on locked devices
+                }
+            }
+
+            /**
+             * Play celebratory ascending chime when gate opens
+             */
+            async function playOpeningChime() {
+                if (isMuted) return;
+                try {
+                    await initAudio();
+                    if (!synthInitialized || !chimeSynth || !padSynth) return;
+                    const now = Tone.now();
+                    padSynth.triggerAttackRelease(['D3', 'A3', 'F#4'], '2n', now);
+                    const notes = ['D4', 'F#4', 'A4', 'D5', 'E5', 'F#5', 'A5'];
+                    notes.forEach((note, idx) => {
+                        chimeSynth.triggerAttackRelease(note, '4n', now + idx * 0.14);
+                    });
+                } catch (e) {
+                    // Non-blocking
+                }
+            }
+
+            /**
+             * Play soft descending chime when gate closes
+             */
+            async function playClosingChime() {
+                if (isMuted) return;
+                try {
+                    await initAudio();
+                    if (!synthInitialized || !chimeSynth) return;
+                    const now = Tone.now();
+                    const notes = ['A5', 'F#5', 'D5', 'A4', 'D4'];
+                    notes.forEach((note, idx) => {
+                        chimeSynth.triggerAttackRelease(note, '8n', now + idx * 0.12);
+                    });
+                } catch (e) {
+                    // Non-blocking
+                }
+            }
+
+            /**
+             * Open the 3D Double Gate (Debounced & Non-Blocking)
+             */
+            function openGate(e) {
+                if (e && e.cancelable) {
+                    e.preventDefault();
+                }
+                if (isOpen || isTransitioning) return;
+
+                isTransitioning = true;
+                isOpen = true;
+
+                // Immediately disable top-level tap overlay so it never intercepts subsequent touches
+                gateTapOverlay.style.pointerEvents = 'none';
+                gateTapOverlay.classList.add('is-disabled');
+
+                // Clear any pending timers
+                clearTimeout(hideGateTimer);
+                clearTimeout(showCloseBtnTimer);
+
+                // Trigger 3D door swing and card reveal immediately
+                gateWrapper.classList.remove('is-hidden');
+                stage.classList.add('is-open');
+                topLantern.style.opacity = '0';
+
+                // Fade out gate wrapper completely after 1.3s so underlying card is 100% interactive
+                hideGateTimer = setTimeout(() => {
+                    if (isOpen) {
+                        gateWrapper.classList.add('is-hidden');
+                    }
+                    isTransitioning = false;
+                }, 1300);
+
+                // Reveal Close Gate button
+                showCloseBtnTimer = setTimeout(() => {
+                    if (isOpen) {
+                        closeGateBtn.classList.remove('hidden');
+                        closeGateBtn.classList.add('flex');
+                    }
+                }, 950);
+
+                // Burst extra golden sparkles
+                spawnBurstParticles(45);
+
+                // Trigger audio strictly inside non-blocking try/catch AFTER visual state is applied
+                try {
+                    unlockAudioContextSync();
+                    playOpeningChime();
+                } catch (err) {
+                    // Never block UI
+                }
+            }
+
+            /**
+             * Close the 3D Double Gate to replay experience
+             */
+            function closeGate() {
+                if (!isOpen || isTransitioning) return;
+
+                isTransitioning = true;
+                isOpen = false;
+
+                clearTimeout(hideGateTimer);
+                clearTimeout(showCloseBtnTimer);
+
+                // Hide Close Gate button & reset card tilt
+                closeGateBtn.classList.add('hidden');
+                closeGateBtn.classList.remove('flex');
+                invitationCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+
+                // Restore gate wrapper visibility first, then swing doors shut on next animation frame
+                gateWrapper.classList.remove('is-hidden');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        stage.classList.remove('is-open');
+                        topLantern.style.opacity = '1';
+                    });
+                });
+
+                // Re-enable top-level tap overlay after doors finish closing
+                hideGateTimer = setTimeout(() => {
+                    if (!isOpen) {
+                        gateTapOverlay.classList.remove('is-disabled');
+                        gateTapOverlay.style.pointerEvents = 'auto';
+                    }
+                    isTransitioning = false;
+                }, 1350);
+
+                try {
+                    unlockAudioContextSync();
+                    playClosingChime();
+                } catch (err) {
+                    // Non-blocking
+                }
+            }
+
+            // Bind pointerup, touchend, click, and keyboard events on the dedicated top-level tap overlay
+            gateTapOverlay.addEventListener('pointerup', openGate);
+            gateTapOverlay.addEventListener('touchend', openGate, { passive: false });
+            gateTapOverlay.addEventListener('click', openGate);
+            gateTapOverlay.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openGate();
+                }
+            });
+
+            closeGateBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeGate();
+            });
+
+            // Toggle Mute / Unmute
+            audioToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                try {
+                    unlockAudioContextSync();
+                } catch (err) {}
+                isMuted = !isMuted;
+                if (isMuted) {
+                    iconSoundOn.classList.add('hidden');
+                    iconSoundOff.classList.remove('hidden');
+                    showToast('Sound muted');
+                } else {
+                    iconSoundOff.classList.add('hidden');
+                    iconSoundOn.classList.remove('hidden');
+                    showToast('Sound enabled');
+                    if (isOpen) playOpeningChime();
+                }
+            });
+
+            /**
+             * Subtle 3D Parallax Tilt on Invitation Card
+             */
+            function handleCardTilt(clientX, clientY) {
+                if (!isOpen) return;
+                const rect = invitationCard.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                const normX = (clientX - centerX) / (rect.width / 2);
+                const normY = (clientY - centerY) / (rect.height / 2);
+
+                const maxTilt = 4.5; // degrees
+                const rotateY = Math.max(-maxTilt, Math.min(maxTilt, normX * maxTilt));
+                const rotateX = Math.max(-maxTilt, Math.min(maxTilt, -normY * maxTilt));
+
+                invitationCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                handleCardTilt(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    handleCardTilt(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('mouseleave', () => {
+                invitationCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+
+            window.addEventListener('touchend', () => {
+                invitationCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+
+            /**
+             * ==========================================
+             * GOLDEN SHIMMER DUST PARTICLE SYSTEM
+             * ==========================================
+             */
+            const canvas = document.getElementById('shimmer-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class GoldenParticle {
+                constructor(isBurst = false) {
+                    this.reset(isBurst);
+                }
+
+                reset(isBurst = false) {
+                    if (isBurst) {
+                        this.x = width / 2 + (Math.random() - 0.5) * 80;
+                        this.y = height / 2 + (Math.random() - 0.5) * 140;
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = 1.2 + Math.random() * 3.5;
+                        this.vx = Math.cos(angle) * speed;
+                        this.vy = Math.sin(angle) * speed - 0.6;
+                        this.life = 1.0;
+                        this.decay = 0.012 + Math.random() * 0.015;
+                        this.isBurst = true;
+                    } else {
+                        this.x = Math.random() * width;
+                        this.y = Math.random() * height;
+                        this.vx = (Math.random() - 0.5) * 0.35;
+                        this.vy = -0.15 - Math.random() * 0.45;
+                        this.life = Math.random();
+                        this.decay = 0;
+                        this.isBurst = false;
+                    }
+                    this.size = 1 + Math.random() * 2.4;
+                    this.twinkleSpeed = 0.02 + Math.random() * 0.04;
+                    this.phase = Math.random() * Math.PI * 2;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.phase += this.twinkleSpeed;
+
+                    if (this.isBurst) {
+                        this.vx *= 0.97;
+                        this.vy *= 0.97;
+                        this.life -= this.decay;
+                    } else {
+                        if (this.y < -10) this.y = height + 10;
+                        if (this.x < -10) this.x = width + 10;
+                        if (this.x > width + 10) this.x = -10;
+                    }
+                }
+
+                draw() {
+                    const alpha = this.isBurst
+                        ? Math.max(0, this.life)
+                        : 0.25 + 0.55 * ((Math.sin(this.phase) + 1) / 2);
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(244, 216, 140, ${alpha.toFixed(3)})`;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(223, 190, 111, 0.8)';
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Initialize ambient floating dust
+            const ambientCount = window.innerWidth < 640 ? 36 : 60;
+            for (let i = 0; i < ambientCount; i++) {
+                particles.push(new GoldenParticle(false));
+            }
+
+            function spawnBurstParticles(count) {
+                for (let i = 0; i < count; i++) {
+                    particles.push(new GoldenParticle(true));
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.update();
+                    p.draw();
+                    if (p.isBurst && p.life <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+        });
+    </script>
+</body>
+</html>
